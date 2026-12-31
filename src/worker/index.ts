@@ -55,33 +55,64 @@ const SECURITY_HEADERS: Record<string, string> = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
 };
 
+const STRIP_HEADERS = [
+  'x-github-request-id',
+  'x-github-edge-region',
+  'x-served-by',
+  'x-fastly-request-id',
+  'x-cache',
+  'x-cache-hits',
+  'x-proxy-cache',
+  'x-origin-cache',
+  'x-timer',
+  'via',
+  'server',
+  'access-control-allow-origin',
+];
+
 const SECURITY_TXT =
   'Contact: mailto:security@huny.dev\nContact: https://huny.dev\nPreferred-Languages: ko, en\nCanonical: https://goods.huny.dev/.well-known/security.txt\nExpires: 2027-12-31T23:59:59.000Z\n';
 
 const ROBOTS_TXT = 'User-agent: *\nAllow: /\n\nSitemap: https://goods.huny.dev/sitemap.xml\n';
 
-function withSecurityHeaders(response: Response, extra?: Record<string, string>): Response {
+function isCompressibleContentType(ct: string | null): boolean {
+  if (!ct) return false;
+  return /^(text\/|application\/(json|javascript|xml|manifest\+json)|image\/svg\+xml)/i.test(ct);
+}
+
+function finalizeResponse(
+  request: Request,
+  response: Response,
+  extra?: Record<string, string>
+): Response {
   const headers = new Headers(response.headers);
-  for (const h of [
-    'x-github-request-id',
-    'x-served-by',
-    'x-fastly-request-id',
-    'x-cache',
-    'x-cache-hits',
-    'x-timer',
-    'via',
-    'server',
-  ]) {
-    headers.delete(h);
-  }
-  for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
-    headers.set(k, v);
-  }
+  for (const h of STRIP_HEADERS) headers.delete(h);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
   if (extra) {
-    for (const [k, v] of Object.entries(extra)) {
-      headers.set(k, v);
-    }
+    for (const [k, v] of Object.entries(extra)) headers.set(k, v);
   }
+  headers.set('Vary', 'Accept-Encoding');
+
+  const acceptEncoding = request.headers.get('Accept-Encoding') || '';
+  const alreadyEncoded = headers.has('Content-Encoding');
+  const shouldCompress =
+    request.method !== 'HEAD' &&
+    !alreadyEncoded &&
+    response.body !== null &&
+    /\bgzip\b/i.test(acceptEncoding) &&
+    isCompressibleContentType(headers.get('Content-Type'));
+
+  if (shouldCompress) {
+    headers.set('Content-Encoding', 'gzip');
+    headers.delete('Content-Length');
+    const compressed = response.body!.pipeThrough(new CompressionStream('gzip'));
+    return new Response(compressed, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
+
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
@@ -95,6 +126,15 @@ function escapeHtmlAttr(str: string): string {
     .replaceAll('"', '&quot;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;');
+}
+
+function truncateClean(text: string, maxLen: number): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const base = lastSpace > maxLen * 0.6 ? sliced.slice(0, lastSpace) : sliced;
+  return `${base.replace(/[.,·\s]+$/, '')}…`;
 }
 
 function formatKRW(amount: number): string {
@@ -139,7 +179,8 @@ export default {
 
     if (pathname === '/api/health') {
       const catalog = await loadCatalog(request, env);
-      return withSecurityHeaders(
+      return finalizeResponse(
+        request,
         Response.json({
           ok: true,
           service: env.APP_NAME || 'GOODS.HUNY.DEV',
@@ -153,7 +194,10 @@ export default {
     if (pathname === '/api/products') {
       const catalog = await loadCatalog(request, env);
       if (!catalog) {
-        return withSecurityHeaders(Response.json({ ok: false, error: 'Catalog unavailable' }, { status: 503 }));
+        return finalizeResponse(
+          request,
+          Response.json({ ok: false, error: 'Catalog unavailable' }, { status: 503 })
+        );
       }
       const category = url.searchParams.get('category');
       const collection = url.searchParams.get('collection');
@@ -173,7 +217,8 @@ export default {
         return true;
       });
 
-      return withSecurityHeaders(
+      return finalizeResponse(
+        request,
         Response.json({
           ok: true,
           total: items.length,
@@ -186,14 +231,16 @@ export default {
     }
 
     if (pathname === '/.well-known/security.txt') {
-      return withSecurityHeaders(
+      return finalizeResponse(
+        request,
         new Response(SECURITY_TXT, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }),
         { 'Cache-Control': 'public, max-age=86400' }
       );
     }
 
     if (pathname === '/robots.txt') {
-      return withSecurityHeaders(
+      return finalizeResponse(
+        request,
         new Response(ROBOTS_TXT, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }),
         { 'Cache-Control': 'public, max-age=86400' }
       );
@@ -211,7 +258,7 @@ export default {
       if (product && baseRes.ok) {
         let html = await baseRes.text();
         const title = `${product.name} (${formatKRW(product.price)}) — goods.huny.dev`;
-        const desc = `${product.subtitle}. ${product.story.slice(0, 110)}`;
+        const desc = truncateClean(`${product.subtitle}. ${product.story}`, 148);
         const canonical = `${origin}/product/${product.slug}`;
 
         html = html
@@ -245,7 +292,8 @@ export default {
             `<meta name="twitter:description" content="${escapeHtmlAttr(desc)}" />`
           );
 
-        return withSecurityHeaders(
+        return finalizeResponse(
+          request,
           new Response(html, {
             status: 200,
             headers: {
@@ -255,7 +303,7 @@ export default {
           })
         );
       }
-      return withSecurityHeaders(baseRes, { 'Cache-Control': 'public, max-age=300' });
+      return finalizeResponse(request, baseRes, { 'Cache-Control': 'public, max-age=300' });
     }
 
     const hasFileExt = /\.[a-zA-Z0-9]{2,12}$/.test(pathname);
@@ -268,6 +316,6 @@ export default {
       ? 'public, max-age=86400'
       : 'public, max-age=300';
 
-    return withSecurityHeaders(assetRes, { 'Cache-Control': cacheHeader });
+    return finalizeResponse(request, assetRes, { 'Cache-Control': cacheHeader });
   },
 };

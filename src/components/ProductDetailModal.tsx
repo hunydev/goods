@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import type { Product, ProductColor } from '../types';
 import { formatKRW, getDiscountPercent, PRODUCTS } from '../data/products';
-import { getMascotDetailUrl, getMascotPngUrl } from '../data/mascots';
+import { getMascotDetailUrl, getMascotImageUrl, getMascotPngUrl } from '../data/mascots';
 import { GoodsMockup } from './GoodsMockup';
 
 interface ProductDetailModalProps {
@@ -94,11 +94,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-5xl max-h-[94dvh] sm:max-h-[90dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[32px] bg-[#FAF7F2] border border-[#E6DFD5] shadow-2xl"
+        className="relative w-full max-w-5xl max-h-[94dvh] sm:max-h-[90dvh] flex flex-col overflow-hidden rounded-t-[28px] sm:rounded-[32px] bg-[#FAF7F2] border border-[#E6DFD5] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Top Bar */}
-        <div className="sticky top-0 z-30 flex items-center justify-between px-5 sm:px-7 py-3.5 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E6DFD5]">
+        <div className="shrink-0 z-30 flex items-center justify-between px-5 sm:px-7 py-3.5 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E6DFD5]">
           <div className="flex items-center gap-2 text-xs font-mono text-[#5C554E]">
             <span className="px-2 py-0.5 rounded-md bg-white border border-[#E6DFD5] font-bold text-[#1A1715]">
               {product.sku}
@@ -126,6 +126,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           </div>
         </div>
 
+        {/* Scrollable Content */}
+        <div className="flex-1 overflow-y-auto">
         {/* Main 2-Column Content */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 p-5 sm:p-7">
           {/* Left: Interactive Visual Studio */}
@@ -212,7 +214,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-white border border-[#E6DFD5]">
               <div className="flex items-center gap-3 min-w-0">
                 <img
-                  src={getMascotPngUrl(product.mascotId)}
+                  src={getMascotImageUrl(product.mascotId, 128)}
                   alt={product.mascotName}
                   className="w-10 h-10 rounded-xl bg-[#FAF7F2] p-1 object-contain border border-[#E6DFD5]"
                 />
@@ -535,6 +537,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             </div>
           </div>
         )}
+        </div>
       </div>
     </div>
   );

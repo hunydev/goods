@@ -137,7 +137,7 @@ export const CustomStudioSection: React.FC<CustomStudioSectionProps> = ({ onAddC
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-xs text-[#F5B727] mb-3">
               <Wand2 className="w-3.5 h-3.5" />
-              <span>LIVE CUSTOM MERCH LAB · {catalogLoadedCount}종 새 이미지 연동</span>
+              <span>LIVE CUSTOM MERCH LAB · 정적 포즈 {catalogLoadedCount}종 연동</span>
             </div>
             <h2 className="text-section-fluid font-extrabold tracking-tight text-white">
               나만의 후니 커스텀 스튜디오
@@ -338,7 +338,7 @@ export const CustomStudioSection: React.FC<CustomStudioSectionProps> = ({ onAddC
               </div>
 
               {/* Scrollable Mascot Grid */}
-              <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 max-h-[215px] overflow-y-auto pr-1">
+              <div className="custom-dark-scroll grid grid-cols-4 sm:grid-cols-6 gap-2 max-h-[215px] overflow-y-auto pr-1.5">
                 {filteredMascots.slice(0, 60).map((m) => {
                   const active = m.id === selectedMascot.id;
                   return (

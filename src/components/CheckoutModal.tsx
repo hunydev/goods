@@ -113,10 +113,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-[30px] bg-[#FAF7F2] border border-[#E6DFD5] shadow-2xl"
+        className="relative w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden rounded-[30px] bg-[#FAF7F2] border border-[#E6DFD5] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E6DFD5]">
+        <div className="shrink-0 z-20 flex items-center justify-between px-6 py-4 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E6DFD5]">
           <div className="flex items-center gap-2">
             {completedOrder ? (
               <PackageCheck className="w-5 h-5 text-[#2A9D9F]" />
@@ -137,6 +137,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </button>
         </div>
 
+        <div className="flex-1 overflow-y-auto">
         {completedOrder ? (
           <div className="p-6 space-y-5">
             {/* Celebration Header */}
@@ -353,6 +354,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </button>
           </form>
         )}
+        </div>
       </div>
     </div>
   );

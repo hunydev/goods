@@ -418,7 +418,7 @@ export function App() {
 
       {/* Sticky Storefront Header */}
       <header className="sticky top-0 z-40 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#E6DFD5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-2 sm:gap-3">
           {/* Brand Logo */}
           <a
             href="/"
@@ -430,21 +430,21 @@ export function App() {
               setActiveBadgeFilter(null);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center gap-2.5 group shrink-0"
+            className="flex items-center gap-2 sm:gap-2.5 group shrink-0 min-w-0"
           >
-            <div className="w-9 h-9 rounded-2xl bg-[#1A1715] group-hover:bg-[#F25427] transition-colors p-1 flex items-center justify-center shadow-xs">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-[#1A1715] group-hover:bg-[#F25427] transition-colors p-1 flex items-center justify-center shadow-xs shrink-0">
               <img
                 src="https://mascot.huny.dev/i/origin_genesis.webp?w=128"
                 alt="후니 마스코트"
                 className="w-full h-full object-contain"
               />
             </div>
-            <div>
-              <div className="font-display font-extrabold text-base sm:text-lg tracking-tight leading-none text-[#1A1715]">
+            <div className="min-w-0">
+              <div className="font-display font-extrabold text-[15px] sm:text-lg tracking-tight leading-none text-[#1A1715] truncate">
                 GOODS<span className="text-[#F25427]">.HUNY.DEV</span>
               </div>
-              <div className="font-mono text-[9.5px] tracking-[0.16em] text-[#8B8278] uppercase mt-0.5">
-                HUNY BIRD MERCH STORE
+              <div className="font-mono text-[8.5px] sm:text-[9.5px] tracking-[0.12em] sm:tracking-[0.16em] text-[#8B8278] uppercase mt-0.5 truncate">
+                HUNY BIRD MERCH
               </div>
             </div>
           </a>
@@ -485,12 +485,12 @@ export function App() {
           </nav>
 
           {/* Right Action Icons */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="굿즈 검색 열기"
-              className="h-10 px-3 sm:px-3.5 rounded-full bg-white hover:bg-[#F2ECE2] border border-[#E6DFD5] flex items-center gap-2 text-xs font-semibold text-[#5C554E] cursor-pointer"
+              className="h-9 w-9 sm:h-10 sm:w-auto sm:px-3.5 rounded-full bg-white hover:bg-[#F2ECE2] border border-[#E6DFD5] flex items-center justify-center gap-2 text-xs font-semibold text-[#5C554E] cursor-pointer"
             >
               <Search className="w-4 h-4 text-[#1A1715]" />
               <span className="hidden md:inline">굿즈 검색</span>
@@ -503,11 +503,11 @@ export function App() {
               type="button"
               onClick={() => setDrawerMode('wishlist')}
               aria-label={`위시리스트 (${wishlist.length})`}
-              className="relative w-10 h-10 rounded-full bg-white hover:bg-[#F2ECE2] border border-[#E6DFD5] flex items-center justify-center text-[#1A1715] cursor-pointer"
+              className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-[#F2ECE2] border border-[#E6DFD5] flex items-center justify-center text-[#1A1715] cursor-pointer"
             >
               <Heart className="w-4 h-4" />
               {wishlist.length > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#1A1715] text-white font-mono text-[10px] font-bold flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#1A1715] text-white font-mono text-[9.5px] font-bold flex items-center justify-center">
                   {wishlist.length}
                 </span>
               )}
@@ -531,11 +531,11 @@ export function App() {
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={`장바구니 열기 (${totalCartCount}개)`}
-              className="relative h-10 px-3.5 rounded-full bg-[#1A1715] hover:bg-[#F25427] text-white flex items-center gap-2 text-xs font-bold transition-colors cursor-pointer"
+              className="relative h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full bg-[#1A1715] hover:bg-[#F25427] text-white flex items-center gap-1.5 sm:gap-2 text-xs font-bold transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
               <span className="hidden sm:inline">장바구니</span>
-              <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-[#F25427] text-white font-mono text-[11px] font-extrabold flex items-center justify-center">
+              <span className="min-w-[18px] sm:min-w-[20px] h-[18px] sm:h-5 px-1 sm:px-1.5 rounded-full bg-[#F25427] text-white font-mono text-[10.5px] sm:text-[11px] font-extrabold flex items-center justify-center">
                 {totalCartCount}
               </span>
             </button>
@@ -601,18 +601,18 @@ export function App() {
                 </div>
 
                 {/* Store Metrics Strip */}
-                <div className="grid grid-cols-3 gap-3 pt-3 max-w-lg">
-                  <div className="p-3.5 rounded-2xl bg-white/85 border border-[#E6DFD5]">
-                    <div className="font-mono text-xl sm:text-2xl font-extrabold text-[#1A1715]">44+</div>
-                    <div className="text-[11px] font-medium text-[#5C554E] mt-0.5">큐레이션 굿즈</div>
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-3 max-w-lg">
+                  <div className="p-3 sm:p-3.5 rounded-2xl bg-white/85 border border-[#E6DFD5]">
+                    <div className="font-mono text-lg sm:text-2xl font-extrabold text-[#1A1715]">44+</div>
+                    <div className="text-[10.5px] sm:text-[11px] font-medium text-[#5C554E] mt-0.5 break-keep">큐레이션 굿즈</div>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-white/85 border border-[#E6DFD5]">
-                    <div className="font-mono text-xl sm:text-2xl font-extrabold text-[#F25427]">223</div>
-                    <div className="text-[11px] font-medium text-[#5C554E] mt-0.5">연동 마스코트 새</div>
+                  <div className="p-3 sm:p-3.5 rounded-2xl bg-white/85 border border-[#E6DFD5]">
+                    <div className="font-mono text-lg sm:text-2xl font-extrabold text-[#F25427]">223</div>
+                    <div className="text-[10.5px] sm:text-[11px] font-medium text-[#5C554E] mt-0.5 break-keep">연동 마스코트</div>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-white/85 border border-[#E6DFD5]">
-                    <div className="font-mono text-xl sm:text-2xl font-extrabold text-[#2A9D9F]">₩0</div>
-                    <div className="text-[11px] font-medium text-[#5C554E] mt-0.5">부담 없는 가상 쇼핑</div>
+                  <div className="p-3 sm:p-3.5 rounded-2xl bg-white/85 border border-[#E6DFD5]">
+                    <div className="font-mono text-lg sm:text-2xl font-extrabold text-[#2A9D9F]">₩0</div>
+                    <div className="text-[10.5px] sm:text-[11px] font-medium text-[#5C554E] mt-0.5 break-keep">무료 가상 쇼핑</div>
                   </div>
                 </div>
               </div>
@@ -728,7 +728,7 @@ export function App() {
                               : 'bg-[#FAF7F2] border-transparent hover:border-[#E6DFD5]'
                           }`}
                         >
-                          <div className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center">
+                          <div className="w-11 h-11 sm:w-12 sm:h-12 overflow-hidden flex items-center justify-center">
                             <GoodsMockup
                               mockupType={hp.mockupType}
                               mascotId={hp.mascotId}
@@ -1071,7 +1071,7 @@ export function App() {
                         onClick={() => openProductDetail(item)}
                         className="rounded-2xl bg-white/90 hover:bg-white border border-[#E6DFD5] p-2 flex flex-col items-center transition-transform hover:-translate-y-0.5 cursor-pointer"
                       >
-                        <div className="w-full aspect-square flex items-center justify-center">
+                        <div className="w-full aspect-square overflow-hidden flex items-center justify-center">
                           <GoodsMockup
                             mockupType={item.mockupType}
                             mascotId={item.mascotId}

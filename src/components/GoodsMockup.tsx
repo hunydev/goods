@@ -516,15 +516,26 @@ export const GoodsMockup: React.FC<GoodsMockupProps> = ({
 
   // KEYRING
   if (mockupType === 'keyring') {
+    const isSmall = size === 'sm';
     return (
       <div className={`relative w-full h-full flex flex-col items-center justify-center goods-mockup-float transition-transform duration-500 ${className}`}>
-        <div className="goods-keyring-swing origin-top flex flex-col items-center">
+        <div className="goods-keyring-swing origin-top w-[72%] h-[88%] flex flex-col items-center justify-center">
           {/* Metal clasp */}
-          <div className="w-7 h-7 rounded-full border-[3.5px] border-[#4A4E57] shadow-sm bg-gradient-to-b from-[#E5E8EC] to-transparent" />
-          <div className="w-2.5 h-3 -mt-1 rounded-full border-[2.5px] border-[#6A707C]" />
+          <div
+            className={`rounded-full border-[#4A4E57] shadow-xs bg-gradient-to-b from-[#E5E8EC] to-transparent shrink-0 ${
+              isSmall ? 'w-[22%] aspect-square border-[2px]' : 'w-[22%] aspect-square border-[3.5px]'
+            }`}
+          />
+          <div
+            className={`-mt-[4%] rounded-full border-[#6A707C] shrink-0 ${
+              isSmall ? 'w-[10%] h-[8%] border-[1.5px]' : 'w-[10%] h-[9%] border-[2.5px]'
+            }`}
+          />
           {/* Acrylic die-cut charm */}
           <div
-            className="relative -mt-1 w-28 h-28 sm:w-32 sm:h-32 rounded-[34px] p-2.5 flex items-center justify-center shadow-[0_14px_24px_rgba(26,23,21,0.18)] border-[3px]"
+            className={`relative -mt-[4%] w-[92%] aspect-square flex items-center justify-center shadow-[0_10px_20px_rgba(26,23,21,0.16)] ${
+              isSmall ? 'rounded-[30%] p-1 border-[1.5px]' : 'rounded-[30%] p-2.5 border-[3px]'
+            }`}
             style={{
               background: `linear-gradient(135deg, rgba(255,255,255,0.92), ${color.hex}44 65%, rgba(255,255,255,0.8))`,
               borderColor: 'rgba(255,255,255,0.95)',
@@ -532,9 +543,9 @@ export const GoodsMockup: React.FC<GoodsMockupProps> = ({
             }}
           >
             {/* Epoxy glass gloss */}
-            <div className="absolute inset-1.5 rounded-[26px] bg-gradient-to-br from-white/55 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-1 rounded-[24%] bg-gradient-to-br from-white/55 via-transparent to-transparent pointer-events-none" />
             <div className="w-[88%] h-[88%] flex items-center justify-center">
-              {renderArt('w-full h-full drop-shadow-[0_3px_5px_rgba(0,0,0,0.14)]')}
+              {renderArt('w-full h-full drop-shadow-[0_2px_4px_rgba(0,0,0,0.14)]')}
             </div>
           </div>
         </div>
@@ -685,35 +696,40 @@ export const GoodsMockup: React.FC<GoodsMockupProps> = ({
 
   // ACRYLIC STAND / LED MOOD LIGHT / LENTICULAR
   if (mockupType === 'acrylicstand') {
-    const glowColor = color.id === 'black' ? 'rgba(242,84,39,0.45)' : color.id === 'teal' ? 'rgba(42,157,159,0.48)' : 'rgba(245,183,39,0.42)';
+    const isSmall = size === 'sm';
+    const glowColor = color.id === 'black' ? 'rgba(242,84,39,0.42)' : color.id === 'teal' ? 'rgba(42,157,159,0.45)' : 'rgba(245,183,39,0.38)';
     return (
       <div className={`relative w-full h-full flex flex-col items-center justify-center goods-mockup-float transition-transform duration-500 ${className}`}>
-        <div className="relative flex flex-col items-center">
+        <div className="relative w-[78%] h-[88%] flex flex-col items-center justify-center">
           {/* Acrylic Plate */}
           <div
-            className="relative w-32 h-36 sm:w-36 sm:h-40 rounded-t-[26px] rounded-b-lg p-3 flex flex-col items-center justify-center border-2 border-white/85 overflow-hidden"
+            className={`relative w-[86%] h-[82%] flex flex-col items-center justify-center border-white/85 overflow-hidden ${
+              isSmall ? 'rounded-t-[12px] rounded-b-[4px] p-1 border' : 'rounded-t-[24px] rounded-b-lg p-3 border-2'
+            }`}
             style={{
               background: isDarkHex(color.hex)
                 ? 'linear-gradient(180deg, rgba(255,255,255,0.16), rgba(42,157,159,0.14))'
                 : 'linear-gradient(180deg, rgba(255,255,255,0.88), rgba(242,236,226,0.55))',
-              boxShadow: `0 0 28px ${glowColor}, inset 0 1px 0 rgba(255,255,255,0.8)`,
+              boxShadow: isSmall
+                ? `0 0 10px ${glowColor}`
+                : `0 0 24px ${glowColor}, inset 0 1px 0 rgba(255,255,255,0.8)`,
             }}
           >
-            <div className="w-[86%] aspect-square flex items-center justify-center">
-              {renderArt('w-full h-full drop-shadow-[0_4px_10px_rgba(0,0,0,0.18)]')}
+            <div className="w-[86%] h-[80%] flex items-center justify-center">
+              {renderArt('w-full h-full drop-shadow-[0_3px_8px_rgba(0,0,0,0.18)]')}
             </div>
-            {caption && (
-              <span className="mt-1 font-mono text-[6px] font-bold tracking-[0.14em] uppercase text-[#5C554E]">
+            {caption && !isSmall && (
+              <span className="mt-0.5 font-mono text-[6px] font-bold tracking-[0.14em] uppercase text-[#5C554E] truncate max-w-[92%]">
                 {caption}
               </span>
             )}
           </div>
           {/* LED / Wood Base */}
           <div
-            className="w-28 h-5 -mt-1 rounded-full shadow-[0_10px_18px_rgba(26,23,21,0.28)] border border-white/20 flex items-center justify-center"
+            className={`w-[76%] h-[13%] -mt-[2%] rounded-full shadow-[0_6px_14px_rgba(26,23,21,0.26)] border border-white/20 flex items-center justify-center shrink-0`}
             style={{ backgroundColor: color.id === 'cream' ? '#C7A17A' : '#1E2128' }}
           >
-            <span className="w-14 h-1 rounded-full opacity-90" style={{ backgroundColor: isMotion ? '#F25427' : '#2A9D9F' }} />
+            <span className="w-[52%] h-[32%] rounded-full opacity-90" style={{ backgroundColor: isMotion ? '#F25427' : '#2A9D9F' }} />
           </div>
         </div>
       </div>
@@ -764,14 +780,19 @@ export const GoodsMockup: React.FC<GoodsMockupProps> = ({
 
   // KEYCAP 4-PACK
   if (mockupType === 'keycap') {
+    const isSmall = size === 'sm';
     const caps = [mascotId, ...(secondaryMascotIds?.slice(0, 3) ?? [mascotId, mascotId, mascotId])];
     return (
       <div className={`relative w-full h-full flex items-center justify-center goods-mockup-float transition-transform duration-500 ${className}`}>
-        <div className="grid grid-cols-2 gap-2.5 p-3">
+        <div className={`w-[78%] aspect-square grid grid-cols-2 ${isSmall ? 'gap-1 p-1' : 'gap-2.5 p-2'}`}>
           {caps.slice(0, 4).map((mId, idx) => (
             <div
               key={`${mId}-${idx}`}
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl p-1.5 shadow-[0_7px_0_rgba(26,23,21,0.22),0_12px_18px_rgba(26,23,21,0.16)] border flex items-center justify-center relative"
+              className={`w-full aspect-square border flex items-center justify-center relative ${
+                isSmall
+                  ? 'rounded-md p-0.5 shadow-[0_2px_0_rgba(26,23,21,0.22)]'
+                  : 'rounded-xl p-1.5 shadow-[0_6px_0_rgba(26,23,21,0.22),0_10px_16px_rgba(26,23,21,0.16)]'
+              }`}
               style={{
                 backgroundColor: idx === 0 && color.id === 'cream' ? '#F25427' : color.hex,
                 borderColor: strokeCol,

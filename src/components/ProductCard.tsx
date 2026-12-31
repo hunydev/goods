@@ -172,10 +172,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       </div>
 
       {/* Product Info Body */}
-      <div className="flex-1 flex flex-col p-4">
+      <div className="flex-1 flex flex-col p-3 sm:p-4">
         {/* Swatches & SKU */}
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <div className="flex items-center gap-1.5" role="radiogroup" aria-label={`${product.name} 컬러 선택`}>
+        <div className="flex items-center justify-between gap-2 mb-2 min-w-0">
+          <div className="flex items-center gap-1.5 min-w-0" role="radiogroup" aria-label={`${product.name} 컬러 선택`}>
             {product.colors.map((c) => {
               const active = c.id === selectedColor.id;
               return (
@@ -187,7 +187,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   aria-checked={active}
                   role="radio"
                   onClick={() => setSelectedColor(c)}
-                  className={`w-4.5 h-4.5 rounded-full transition-all cursor-pointer border ${
+                  className={`shrink-0 w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-full transition-all cursor-pointer border ${
                     active
                       ? 'ring-2 ring-offset-1 ring-[#1A1715] border-[#1A1715]/40 scale-110'
                       : 'border-[#1A1715]/20 hover:scale-110'
@@ -196,9 +196,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 />
               );
             })}
-            <span className="ml-1 text-[11px] text-[#5C554E] truncate max-w-[78px]">{selectedColor.name}</span>
+            <span className="hidden sm:inline ml-1 text-[11px] text-[#5C554E] truncate max-w-[78px]">{selectedColor.name}</span>
           </div>
-          <span className="font-mono text-[10px] text-[#8B8278]">{product.sku}</span>
+          <span className="hidden sm:inline shrink-0 whitespace-nowrap font-mono text-[10px] text-[#8B8278]">{product.sku}</span>
         </div>
 
         {/* Title & Subtitle */}

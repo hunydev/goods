@@ -222,6 +222,25 @@
   scrollbar-width: none;
 }
 
+/* Custom sleek dark scrollbar for Custom Studio */
+.custom-dark-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+.custom-dark-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-dark-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-dark-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+}
+.custom-dark-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 84, 39, 0.7);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-gentle-float,
