@@ -125,12 +125,12 @@ async function fetchStaticAsset(request: Request, env: Env, assetPath: string): 
   }
   const pagesOrigin = (env.PAGES_ORIGIN || DEFAULT_PAGES_ORIGIN).replace(/\/$/, '');
   const normalized = assetPath.startsWith('/') ? assetPath : `/${assetPath}`;
+  const isImmutable = normalized.startsWith('/assets/');
   const targetUrl = `${pagesOrigin}${normalized}`;
-  const cacheTtl = normalized.startsWith('/assets/') ? 31536000 : 300;
   return fetch(targetUrl, {
     method: request.method === 'HEAD' ? 'HEAD' : 'GET',
     headers: { 'User-Agent': 'GoodsHunyDev-Edge/1.0' },
-    cf: { cacheEverything: true, cacheTtl },
+    cf: isImmutable ? { cacheEverything: true, cacheTtl: 31536000 } : { cacheTtl: 0 },
   } as RequestInit);
 }
 
