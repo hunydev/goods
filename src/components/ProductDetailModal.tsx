@@ -16,9 +16,8 @@ import {
   X,
 } from 'lucide-react';
 import type { Product, ProductColor } from '../types';
-import { formatKRW, getDiscountPercent, PRODUCTS } from '../data/products';
+import { formatKRW, getDiscountPercent, getProductPhotoUrl, PRODUCTS } from '../data/products';
 import { getMascotDetailUrl, getMascotImageUrl, getMascotPngUrl } from '../data/mascots';
-import { GoodsMockup } from './GoodsMockup';
 
 interface ProductDetailModalProps {
   product: Product;
@@ -46,7 +45,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const [selectedColor, setSelectedColor] = useState<ProductColor>(initialColor ?? product.colors[0]);
   const [selectedOption, setSelectedOption] = useState<string>(product.options[0]);
   const [quantity, setQuantity] = useState<number>(1);
-  const [viewMode, setViewMode] = useState<'mockup' | 'artwork' | 'motion'>(product.isMotion ? 'motion' : 'mockup');
+  const [viewMode, setViewMode] = useState<'photo' | 'artwork' | 'motion'>('photo');
   const [activeTab, setActiveTab] = useState<'story' | 'specs' | 'reviews'>('story');
   const [helpfulMap, setHelpfulMap] = useState<Record<string, boolean>>({});
   const [copied, setCopied] = useState(false);
@@ -55,7 +54,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     setSelectedColor(initialColor ?? product.colors[0]);
     setSelectedOption(product.options[0]);
     setQuantity(1);
-    setViewMode(product.isMotion ? 'motion' : 'mockup');
+    setViewMode('photo');
     setActiveTab('story');
   }, [product, initialColor]);
 
@@ -130,50 +129,50 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         <div className="flex-1 overflow-y-auto">
         {/* Main 2-Column Content */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 p-5 sm:p-7">
-          {/* Left: Interactive Visual Studio */}
+          {/* Left: Photorealistic Product Studio View */}
           <div className="lg:col-span-6 flex flex-col gap-3">
-            <div className="relative aspect-square w-full rounded-3xl bg-gradient-to-br from-white via-[#FAF7F2] to-[#EDE5D9] border border-[#E6DFD5] overflow-hidden flex items-center justify-center p-6">
-              <div className="absolute inset-0 bg-studio-dots opacity-50 pointer-events-none" />
-
+            <div className="relative aspect-square w-full rounded-3xl bg-[#F4EFE7] border border-[#E6DFD5] overflow-hidden flex items-center justify-center">
               {viewMode === 'artwork' ? (
-                <div className="relative z-10 flex flex-col items-center justify-center w-full h-full p-4">
+                <div className="relative z-10 flex flex-col items-center justify-center w-full h-full p-8 bg-studio-dots">
                   <img
                     src={getMascotPngUrl(product.mascotId)}
                     alt={`${product.mascotName} 원본 투명 PNG`}
                     className="w-[74%] h-[74%] object-contain drop-shadow-[0_14px_24px_rgba(26,23,21,0.16)]"
                   />
-                  <span className="mt-3 px-3 py-1 rounded-full bg-white/90 border border-[#E6DFD5] font-mono text-[11px] text-[#5C554E]">
+                  <span className="mt-3 px-3 py-1 rounded-full bg-white/95 border border-[#E6DFD5] font-mono text-[11px] text-[#5C554E]">
                     원본 에셋 · {product.mascotId}.png (1024×1024)
                   </span>
                 </div>
-              ) : (
-                <div className="relative z-10 w-full h-full flex items-center justify-center">
-                  <GoodsMockup
-                    mockupType={product.mockupType}
-                    mascotId={product.mascotId}
-                    secondaryMascotIds={product.secondaryMascotIds}
-                    color={selectedColor}
-                    isMotion={product.isMotion}
-                    motionGifUrl={product.motionGifUrl}
-                    playMotion={viewMode === 'motion'}
-                    caption={product.printCaption}
-                    size="lg"
-                    eager
+              ) : viewMode === 'motion' && product.motionGifUrl ? (
+                <div className="relative z-10 flex flex-col items-center justify-center w-full h-full p-8 bg-[#14171D]">
+                  <img
+                    src={product.motionGifUrl}
+                    alt={`${product.name} 모션 에디션 GIF`}
+                    className="w-[72%] h-[72%] object-contain drop-shadow-[0_16px_30px_rgba(242,84,39,0.3)]"
                   />
+                  <span className="mt-3 px-3 py-1 rounded-full bg-[#F25427] text-white font-mono text-[11px] font-bold">
+                    LIVE MOTION GIF PREVIEW
+                  </span>
                 </div>
+              ) : (
+                <img
+                  src={getProductPhotoUrl(product.slug)}
+                  alt={`${product.name} 스튜디오 제품 사진`}
+                  className="w-full h-full object-cover"
+                />
               )}
 
               {/* View Mode Switcher */}
               <div className="absolute bottom-3.5 inset-x-3.5 z-20 flex items-center justify-between gap-2">
-                <div className="inline-flex rounded-full bg-white/92 backdrop-blur-md border border-[#E6DFD5] p-1 shadow-xs">
+                <div className="inline-flex rounded-full bg-white/94 backdrop-blur-md border border-[#E6DFD5] p-1 shadow-md">
                   <button
                     type="button"
-                    onClick={() => setViewMode('mockup')}
+                    onClick={() => setViewMode('photo')}
                     className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                      viewMode === 'mockup' ? 'bg-[#1A1715] text-white' : 'text-[#5C554E] hover:text-[#1A1715]'
+                      viewMode === 'photo' ? 'bg-[#1A1715] text-white' : 'text-[#5C554E] hover:text-[#1A1715]'
                     }`}
                   >
-                    제품 목업
+                    스튜디오 사진
                   </button>
                   <button
                     type="button"
@@ -202,7 +201,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   href={getMascotDetailUrl(product.mascotId)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/92 hover:bg-white border border-[#E6DFD5] text-[11px] font-semibold text-[#5C554E] hover:text-[#F25427] transition-colors"
+                  className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/94 hover:bg-white border border-[#E6DFD5] text-[11px] font-semibold text-[#5C554E] hover:text-[#F25427] shadow-md transition-colors"
                 >
                   <span>mascot.huny.dev</span>
                   <ExternalLink className="w-3 h-3" />
@@ -517,13 +516,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   onClick={() => onSelectRelated(item)}
                   className="text-left rounded-2xl bg-white border border-[#E6DFD5] hover:border-[#F25427] p-2.5 transition-all cursor-pointer group"
                 >
-                  <div className="aspect-square rounded-xl bg-[#FAF7F2] p-2 flex items-center justify-center mb-2">
-                    <GoodsMockup
-                      mockupType={item.mockupType}
-                      mascotId={item.mascotId}
-                      secondaryMascotIds={item.secondaryMascotIds}
-                      color={item.colors[0]}
-                      size="sm"
+                  <div className="aspect-square rounded-xl bg-[#F4EFE7] overflow-hidden mb-2">
+                    <img
+                      src={getProductPhotoUrl(item.slug)}
+                      alt={item.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
                   <div className="text-xs font-bold text-[#1A1715] line-clamp-1 group-hover:text-[#F25427]">

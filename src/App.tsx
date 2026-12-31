@@ -30,12 +30,12 @@ import type {
 } from './types';
 import {
   formatKRW,
+  getProductPhotoUrl,
   PRODUCTS,
   STORE_CATEGORIES,
   STORE_COLLECTIONS,
   STORE_COUPONS,
 } from './data/products';
-import { GoodsMockup } from './components/GoodsMockup';
 import { ProductCard } from './components/ProductCard';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { CustomStudioSection } from './components/CustomStudioSection';
@@ -647,22 +647,14 @@ export function App() {
                         openProductDetail(activeHero, activeHeroColor);
                       }
                     }}
-                    className="relative aspect-[16/13] sm:aspect-[16/12] rounded-[28px] bg-gradient-to-br from-[#FAF7F2] via-[#F6EFE4] to-[#EDE3D5] overflow-hidden flex items-center justify-center p-5 cursor-pointer group"
+                    className="relative aspect-square sm:aspect-[16/13] rounded-[28px] bg-[#F4EFE7] overflow-hidden flex items-center justify-center cursor-pointer group"
                   >
-                    <div className="w-full h-full max-w-[330px] animate-gentle-float">
-                      <GoodsMockup
-                        mockupType={activeHero.mockupType}
-                        mascotId={activeHero.mascotId}
-                        secondaryMascotIds={activeHero.secondaryMascotIds}
-                        color={activeHeroColor}
-                        isMotion={activeHero.isMotion}
-                        motionGifUrl={activeHero.motionGifUrl}
-                        playMotion={Boolean(activeHero.isMotion)}
-                        caption={activeHero.printCaption}
-                        size="hero"
-                        eager
-                      />
-                    </div>
+                    <img
+                      key={activeHero.slug}
+                      src={getProductPhotoUrl(activeHero.slug)}
+                      alt={activeHero.name}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
 
                     {/* Floating Quick Inspect Pill */}
                     <div className="absolute bottom-3.5 right-3.5 px-3.5 py-2 rounded-full bg-white/95 border border-[#E6DFD5] shadow-md text-xs font-bold text-[#1A1715] group-hover:bg-[#F25427] group-hover:text-white group-hover:border-[#F25427] transition-colors inline-flex items-center gap-1.5">
@@ -728,13 +720,11 @@ export function App() {
                               : 'bg-[#FAF7F2] border-transparent hover:border-[#E6DFD5]'
                           }`}
                         >
-                          <div className="w-11 h-11 sm:w-12 sm:h-12 overflow-hidden flex items-center justify-center">
-                            <GoodsMockup
-                              mockupType={hp.mockupType}
-                              mascotId={hp.mascotId}
-                              color={hp.colors[0]}
-                              size="sm"
-                              eager
+                          <div className="w-full aspect-square rounded-xl overflow-hidden bg-[#F4EFE7]">
+                            <img
+                              src={getProductPhotoUrl(hp.slug)}
+                              alt={hp.name}
+                              className="w-full h-full object-cover"
                             />
                           </div>
                           <span className="mt-1 text-[10px] font-bold text-[#1A1715] truncate w-full text-center">
@@ -1071,13 +1061,13 @@ export function App() {
                         onClick={() => openProductDetail(item)}
                         className="rounded-2xl bg-white/90 hover:bg-white border border-[#E6DFD5] p-2 flex flex-col items-center transition-transform hover:-translate-y-0.5 cursor-pointer"
                       >
-                        <div className="w-full aspect-square overflow-hidden flex items-center justify-center">
-                          <GoodsMockup
-                            mockupType={item.mockupType}
-                            mascotId={item.mascotId}
-                            secondaryMascotIds={item.secondaryMascotIds}
-                            color={item.colors[0]}
-                            size="sm"
+                        <div className="w-full aspect-square rounded-xl overflow-hidden bg-[#F4EFE7]">
+                          <img
+                            src={getProductPhotoUrl(item.slug)}
+                            alt={item.name}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover"
                           />
                         </div>
                         <span className="mt-1 text-[10px] font-bold text-[#1A1715] line-clamp-1 w-full text-center">

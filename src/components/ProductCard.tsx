@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Heart, ShoppingBag, Sparkles, Star, Play } from 'lucide-react';
 import type { BadgeType, Product, ProductColor } from '../types';
-import { formatKRW, getDiscountPercent } from '../data/products';
-import { GoodsMockup } from './GoodsMockup';
+import { formatKRW, getDiscountPercent, getProductPhotoUrl } from '../data/products';
 
 interface ProductCardProps {
   product: Product;
@@ -13,12 +12,12 @@ interface ProductCardProps {
 }
 
 const BADGE_STYLE: Record<BadgeType, string> = {
-  BEST: 'bg-[#1A1715] text-[#FAF7F2]',
-  NEW: 'bg-[#2A9D9F] text-white',
-  LIMITED: 'bg-[#F25427] text-white',
+  BEST: 'bg-[#1A1715]/90 text-[#FAF7F2]',
+  NEW: 'bg-[#2A9D9F]/95 text-white',
+  LIMITED: 'bg-[#F25427]/95 text-white',
   MOTION: 'bg-gradient-to-r from-[#F25427] to-[#F5B727] text-white',
-  SALE: 'bg-[#D94118] text-white',
-  COLLAB: 'bg-[#1F2C45] text-[#FAF7F2]',
+  SALE: 'bg-[#D94118]/95 text-white',
+  COLLAB: 'bg-[#1F2C45]/95 text-[#FAF7F2]',
 };
 
 export const ProductCard: React.FC<ProductCardProps> = ({
@@ -33,17 +32,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const [showQuickOptions, setShowQuickOptions] = useState(false);
 
   const discountPct = getDiscountPercent(product.price, product.originalPrice);
+  const photoUrl = getProductPhotoUrl(product.slug);
 
   return (
     <article
-      className="goods-card product-card-container group relative flex flex-col rounded-3xl bg-white border border-[#E6DFD5]/90 overflow-hidden transition-all duration-300 hover:border-[#1A1715]/30 hover:shadow-[0_18px_40px_rgba(26,23,21,0.09)]"
+      className="goods-card product-card-container group relative flex flex-col rounded-3xl bg-white border border-[#E6DFD5]/90 overflow-hidden transition-all duration-300 hover:border-[#1A1715]/30 hover:shadow-[0_18px_40px_rgba(26,23,21,0.1)]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => {
         setHovered(false);
         setShowQuickOptions(false);
       }}
     >
-      {/* Product Visual Stage */}
+      {/* Photorealistic Studio Product Photo Stage */}
       <div
         role="button"
         tabIndex={0}
@@ -55,17 +55,36 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           }
         }}
         aria-label={`${product.name} 상세 보기`}
-        className="relative aspect-[4/4.2] w-full bg-gradient-to-b from-[#FAF7F2] to-[#F2ECE2]/75 cursor-pointer overflow-hidden flex items-center justify-center p-4"
+        className="relative aspect-square w-full bg-[#F4EFE7] cursor-pointer overflow-hidden"
       >
-        {/* Subtle studio radial light */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(255,255,255,0.85),transparent_70%)] pointer-events-none" />
+        <img
+          src={photoUrl}
+          alt={product.name}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+        />
+
+        {/* Subtle motion GIF preview picture-in-picture on hover for MOTION items */}
+        {product.isMotion && product.motionGifUrl && hovered && (
+          <div className="absolute inset-0 z-10 bg-[#14171D]/82 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 transition-opacity">
+            <img
+              src={product.motionGifUrl}
+              alt={`${product.name} 모션 프리뷰`}
+              className="w-[68%] h-[68%] object-contain drop-shadow-[0_12px_24px_rgba(242,84,39,0.35)]"
+            />
+            <span className="mt-2 px-2.5 py-0.5 rounded-full bg-[#F25427] text-white font-mono text-[10px] font-bold">
+              LIVE MOTION PREVIEW
+            </span>
+          </div>
+        )}
 
         {/* Top Badges */}
-        <div className="absolute top-3 left-3 z-20 flex flex-wrap gap-1.5 max-w-[75%]">
+        <div className="absolute top-3 left-3 z-20 flex flex-wrap gap-1.5 max-w-[74%]">
           {product.badges.slice(0, 2).map((badge) => (
             <span
               key={badge}
-              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[10px] font-bold tracking-wider uppercase shadow-xs ${BADGE_STYLE[badge]}`}
+              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[10px] font-bold tracking-wider uppercase backdrop-blur-xs shadow-xs ${BADGE_STYLE[badge]}`}
             >
               {badge === 'MOTION' && <Play className="w-2.5 h-2.5 fill-current" />}
               {badge === 'LIMITED' && <Sparkles className="w-2.5 h-2.5" />}
@@ -73,7 +92,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </span>
           ))}
           {discountPct && (
-            <span className="px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-[#FFF1EC] text-[#D94118] border border-[#F25427]/25">
+            <span className="px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-white/95 text-[#D94118] shadow-xs">
               -{discountPct}%
             </span>
           )}
@@ -87,35 +106,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             onToggleWishlist(product.id);
           }}
           aria-label={isWishlisted ? `${product.name} 위시리스트에서 제거` : `${product.name} 위시리스트에 추가`}
-          className={`absolute top-3 right-3 z-20 w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+          className={`absolute top-3 right-3 z-20 w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer backdrop-blur-xs ${
             isWishlisted
               ? 'bg-[#F25427] text-white shadow-md scale-105'
-              : 'bg-white/85 text-[#5C554E] hover:bg-white hover:text-[#F25427] border border-[#E6DFD5]'
+              : 'bg-white/88 text-[#5C554E] hover:bg-white hover:text-[#F25427] shadow-xs'
           }`}
         >
           <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
         </button>
-
-        {/* Live Goods Mockup */}
-        <div className="relative z-10 w-full h-full flex items-center justify-center">
-          <GoodsMockup
-            mockupType={product.mockupType}
-            mascotId={product.mascotId}
-            secondaryMascotIds={product.secondaryMascotIds}
-            color={selectedColor}
-            isMotion={product.isMotion}
-            motionGifUrl={product.motionGifUrl}
-            playMotion={hovered}
-            caption={product.printCaption}
-          />
-        </div>
-
-        {/* Motion hint pill */}
-        {product.isMotion && (
-          <div className="absolute bottom-3 left-3 z-20 px-2 py-0.5 rounded-full bg-black/70 text-white font-mono text-[9.5px] backdrop-blur-xs">
-            {hovered ? 'LIVE GIF 재생 중' : '마우스 올려 모션 보기'}
-          </div>
-        )}
 
         {/* Quick Add Overlay */}
         <div
@@ -125,7 +123,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           onClick={(e) => e.stopPropagation()}
         >
           {showQuickOptions ? (
-            <div className="rounded-2xl bg-white/95 backdrop-blur-md border border-[#E6DFD5] p-2.5 shadow-lg">
+            <div className="rounded-2xl bg-white/96 backdrop-blur-md border border-[#E6DFD5] p-2.5 shadow-xl">
               <div className="flex items-center justify-between mb-1.5 px-1">
                 <span className="text-[11px] font-semibold text-[#1A1715]">{product.optionLabel} 선택</span>
                 <button
@@ -162,7 +160,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   setShowQuickOptions(true);
                 }
               }}
-              className="w-full py-2.5 px-3 rounded-xl bg-[#1A1715]/92 hover:bg-[#F25427] text-white text-xs font-semibold flex items-center justify-center gap-1.5 backdrop-blur-xs shadow-md transition-colors cursor-pointer"
+              className="w-full py-2.5 px-3 rounded-xl bg-[#1A1715]/92 hover:bg-[#F25427] text-white text-xs font-semibold flex items-center justify-center gap-1.5 backdrop-blur-xs shadow-lg transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
               <span>{product.options.length === 1 ? '바로 장바구니 담기' : '빠른 옵션 담기'}</span>

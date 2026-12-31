@@ -1,8 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, Sparkles, X } from 'lucide-react';
 import type { Product } from '../types';
-import { formatKRW, PRODUCTS } from '../data/products';
-import { GoodsMockup } from './GoodsMockup';
+import { formatKRW, getProductPhotoUrl, PRODUCTS } from '../data/products';
 
 interface SearchModalProps {
   open: boolean;
@@ -122,13 +121,12 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose, onSelec
                   }}
                   className="flex items-center gap-3 p-2.5 rounded-2xl bg-white hover:border-[#F25427] border border-[#E6DFD5] text-left transition-all cursor-pointer group"
                 >
-                  <div className="w-16 h-16 shrink-0 rounded-xl bg-[#FAF7F2] p-1 flex items-center justify-center">
-                    <GoodsMockup
-                      mockupType={p.mockupType}
-                      mascotId={p.mascotId}
-                      secondaryMascotIds={p.secondaryMascotIds}
-                      color={p.colors[0]}
-                      size="sm"
+                  <div className="w-16 h-16 shrink-0 rounded-xl bg-[#F4EFE7] overflow-hidden">
+                    <img
+                      src={getProductPhotoUrl(p.slug)}
+                      alt={p.name}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="flex-1 min-w-0">

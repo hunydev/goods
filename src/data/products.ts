@@ -1486,6 +1486,10 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+export function getProductPhotoUrl(slug: string): string {
+  return `/products/${slug}.webp`;
+}
+
 export function formatKRW(amount: number): string {
   return `₩${amount.toLocaleString('ko-KR')}`;
 }

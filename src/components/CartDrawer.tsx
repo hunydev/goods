@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Minus, Plus, ShoppingBag, Sparkles, Tag, Trash2, Truck, X } from 'lucide-react';
 import type { CartItem } from '../types';
-import { formatKRW, STORE_COUPONS } from '../data/products';
+import { formatKRW, getProductPhotoUrl, STORE_COUPONS } from '../data/products';
 import { GoodsMockup } from './GoodsMockup';
 
 interface CartDrawerProps {
@@ -176,15 +176,25 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 key={item.cartKey}
                 className="flex gap-3.5 p-3 rounded-2xl bg-white border border-[#E6DFD5]"
               >
-                <div className="w-20 h-20 shrink-0 rounded-xl bg-[#FAF7F2] border border-[#F2ECE2] p-1 flex items-center justify-center">
-                  <GoodsMockup
-                    mockupType={item.mockupType}
-                    mascotId={item.mascotId}
-                    secondaryMascotIds={item.secondaryMascotIds}
-                    color={item.color}
-                    caption={item.customText}
-                    size="sm"
-                  />
+                <div className="w-20 h-20 shrink-0 rounded-xl bg-[#F4EFE7] border border-[#F2ECE2] overflow-hidden flex items-center justify-center">
+                  {item.isCustom ? (
+                    <div className="w-full h-full p-1">
+                      <GoodsMockup
+                        mockupType={item.mockupType}
+                        mascotId={item.mascotId}
+                        secondaryMascotIds={item.secondaryMascotIds}
+                        color={item.color}
+                        caption={item.customText}
+                        size="sm"
+                      />
+                    </div>
+                  ) : (
+                    <img
+                      src={getProductPhotoUrl(item.slug)}
+                      alt={item.name}
+                      className="w-full h-full object-cover"
+                    />
+                  )}
                 </div>
                 <div className="flex-1 min-w-0 flex flex-col">
                   <div className="flex items-start justify-between gap-2">

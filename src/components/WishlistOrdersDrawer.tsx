@@ -1,8 +1,7 @@
 import React, { useEffect } from 'react';
 import { Heart, Receipt, ShoppingBag, Trash2, X } from 'lucide-react';
 import type { Product, VirtualOrder } from '../types';
-import { formatKRW, PRODUCTS } from '../data/products';
-import { GoodsMockup } from './GoodsMockup';
+import { formatKRW, getProductPhotoUrl, PRODUCTS } from '../data/products';
 
 interface WishlistOrdersDrawerProps {
   mode: 'wishlist' | 'orders' | null;
@@ -92,9 +91,9 @@ export const WishlistOrdersDrawer: React.FC<WishlistOrdersDrawerProps> = ({
                       onSelectProduct(p);
                       onClose();
                     }}
-                    className="w-20 h-20 shrink-0 rounded-xl bg-[#FAF7F2] p-1 flex items-center justify-center cursor-pointer"
+                    className="w-20 h-20 shrink-0 rounded-xl bg-[#F4EFE7] overflow-hidden cursor-pointer"
                   >
-                    <GoodsMockup mockupType={p.mockupType} mascotId={p.mascotId} color={p.colors[0]} size="sm" />
+                    <img src={getProductPhotoUrl(p.slug)} alt={p.name} className="w-full h-full object-cover" />
                   </button>
                   <div className="flex-1 min-w-0 flex flex-col">
                     <div className="flex items-start justify-between gap-2">
