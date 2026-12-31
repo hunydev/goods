@@ -7,10 +7,11 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
+    "build:catalog": "node scripts/export-catalog.mjs",
     "build:client": "vite build",
     "build:worker": "esbuild src/worker/index.ts --bundle --format=esm --platform=browser --target=es2022 --outfile=dist/worker/index.js",
     "build:og": "node scripts/generate-og.mjs",
-    "build": "npm run build:client && npm run build:worker",
+    "build": "npm run build:catalog && npm run build:client && npm run build:worker",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy"
   },

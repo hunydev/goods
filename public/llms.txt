@@ -1,0 +1,72 @@
+# goods.huny.dev — 후니(Huny Bird) 공식 가상 굿즈샵
+
+> mascot.huny.dev의 223종 후니(Huny Bird) 마스코트 아트워크로 큐레이션한 44종 가상 굿즈 플래그십 스토어.
+
+## 엔드포인트
+- 스토어 홈: https://goods.huny.dev/
+- 전체 굿즈 JSON API: https://goods.huny.dev/api/products
+- 정적 카탈로그 JSON: https://goods.huny.dev/products.json
+- 헬스체크: https://goods.huny.dev/api/health
+- 마스코트 원본 아카이브: https://mascot.huny.dev
+- GitHub 저장소: https://github.com/hunydev/goods
+
+## 4대 캡슐 컬렉션
+- ORIGIN '00 (오리진 #00 시그니처): 노트북 앞 근본 후니에서 출발한 가장 클래식하고 따뜻한 데일리 에센셜 라인.
+- CYBORG LAB (사이보그 봇 테크웨어): 리벳 티타늄 장갑과 레드·틸 옵틱 센서를 담은 퓨처리스틱 메카 굿즈 라인.
+- NIGHT DEPLOY (새벽 배포 생존 키트): 금요일 밤 장애 진화와 새벽 야근을 함께 버텨주는 개발자 감성 리추얼 굿즈.
+- HERITAGE ARCHIVE (헤리티지 & 컬트 아카이브): huny.dev 초창기 원형과 403·500 에러 부상 후니, 파트너 지니까지 담은 팬 컬렉션.
+
+## 주요 카테고리
+- 어패럴 (APPAREL): 티셔츠 · 후디 · 볼캡 · 삭스
+- 드링크웨어 (DRINKWARE): 머그 · 텀블러 · 글라스 · 코스터
+- 데스크 & 테크 (DESK & TECH): 장패드 · 폰케이스 · 키캡 · 슬리브
+- 키링 & 핀 (KEYRINGS & PINS): 아크릴 키링 · 에나멜 핀 · 카라비너
+- 스티커 & 문구 (STATIONERY): 홀로그램 스티커 · 노트 · 마스킹테이프
+- 백 & 패브릭 (BAGS & FABRIC): 토트백 · 쿠션 · 블랭킷 · 파우치
+- 피규어 & 모션 (COLLECTIBLES): LED 무드등 · 렌티큘러 · 포스터
+
+## 전체 상품 (44종)
+- [HN-AP-001] 오리진 #00 헤비웨이트 오버핏 티셔츠 (₩38,000) — https://goods.huny.dev/product/origin-00-heavyweight-tee
+- [HN-AP-002] 다크 후드티 개발자 480gsm 풀오버 후디 (₩74,000) — https://goods.huny.dev/product/night-coder-dark-hoodie
+- [HN-AP-003] 사이보그 봇 Mk.II 테크 스웻셔츠 (₩62,000) — https://goods.huny.dev/product/cyborg-mk2-tech-sweatshirt
+- [HN-AP-004] 배포 대성공 만세 그래픽 맨투맨 (₩58,000) — https://goods.huny.dev/product/deploy-rocket-victory-sweatshirt
+- [HN-AP-005] 로파이 헤드폰 코딩 자수 볼캡 (₩34,000) — https://goods.huny.dev/product/lofi-headphones-corduroy-cap
+- [HN-AP-006] 별무늬 담요 돌돌 홈웨어 라운지 티 (₩35,000) — https://goods.huny.dev/product/blanket-cozy-lounge-tee
+- [HN-AP-007] 16비트 픽셀 레트로 후니봇 크루 삭스 (₩14,000) — https://goods.huny.dev/product/pixel-retro-bot-crew-socks
+- [HN-DR-001] 오리진 빅 머그잔 380ml (₩22,000) — https://goods.huny.dev/product/origin-big-ceramic-mug-380
+- [HN-DR-002] 모닝커피 & 노트북 더블월 텀블러 500ml (₩36,000) — https://goods.huny.dev/product/morning-coffee-doublewall-tumbler
+- [HN-DR-003] 새벽 야근 카페인 수혈 법랑 머그 (₩24,000) — https://goods.huny.dev/product/night-owl-enamel-camping-mug
+- [HN-DR-004] 장애 진화 핫픽스 보온 보틀 500ml (₩34,000) — https://goods.huny.dev/product/hotfix-fire-extinguisher-bottle
+- [HN-DR-005] 윙크 하트 홈카페 내열 글라스 컵 (₩19,000) — https://goods.huny.dev/product/wink-heart-homecafe-glass
+- [HN-DR-006] 배터리 완충 & 방전 흡수 세라믹 코스터 2P (₩16,000) — https://goods.huny.dev/product/battery-100-ceramic-coaster-set
+- [HN-DK-001] 듀얼 모니터 워크스테이션 XL 장패드 (₩32,000) — https://goods.huny.dev/product/dual-monitor-xl-deskmat
+- [HN-DK-002] 기계식 키보드 후니 포인트 PBT 키캡 4종 (₩26,000) — https://goods.huny.dev/product/mechanical-kb-pbt-keycap-set
+- [HN-DK-003] 사이보그 봇 맥세이프 아머 폰케이스 (₩29,000) — https://goods.huny.dev/product/cyborg-magsafe-armor-phonecase
+- [HN-DK-004] 엣지 클라우드 16인치 패딩 노트북 슬리브 (₩42,000) — https://goods.huny.dev/product/edge-cloud-16-laptop-sleeve
+- [HN-DK-005] PCM 파형 · TTS 스튜디오 데스크매트 (₩34,000) — https://goods.huny.dev/product/pcm-waveform-studio-deskmat
+- [HN-DK-006] AI 반도체 칩 Qi2 15W 마그네틱 무선충전 패드 (₩39,000) — https://goods.huny.dev/product/ai-chip-qi2-wireless-charger
+- [HN-DK-007] 인증 거부 X배 웹캠 프라이버시 커버 (3P) (₩11,000) — https://goods.huny.dev/product/auth-deny-webcam-privacy-cover
+- [HN-DK-008] 500 에러 붕대 후니 USB-C 케이블 프로텍터 (₩9,500) — https://goods.huny.dev/product/error-500-injury-cable-protector
+- [HN-KR-001] 오리진 #00 에폭시 볼륨 아크릴 키링 (₩13,000) — https://goods.huny.dev/product/origin-00-epoxy-acrylic-keyring
+- [HN-KR-002] 하프 메카 사이보그 봇 메탈 에나멜 핀 (₩15,000) — https://goods.huny.dev/product/cyborg-bot-enamel-pin-badge
+- [HN-KR-003] 잠자리채 버그 헌터 글리터 셰이커 키링 (₩17,000) — https://goods.huny.dev/product/bug-hunter-glitter-shaker-keyring
+- [HN-KR-004] 슈퍼히어로 후니 3D PVC 러버 키링 (₩14,500) — https://goods.huny.dev/product/superhero-huny-pvc-rubber-charm
+- [HN-KR-005] 선글라스 프로의 여유 골드 도금 핀 배지 (₩14,000) — https://goods.huny.dev/product/cool-sunglasses-gold-pin
+- [HN-KR-006] 빼꼼 후니 멀티 고리 카라비너 키링 (₩16,500) — https://goods.huny.dev/product/peek-huny-carabiner-keyring
+- [HN-ST-001] 개발자 24시간 리액션 다이컷 스티커팩 (12종) (₩12,000) — https://goods.huny.dev/product/dev-24h-diecut-sticker-pack-12
+- [HN-ST-002] 사이보그 & 클라우드 홀로그램 스티커팩 (8종) (₩13,500) — https://goods.huny.dev/product/cyborg-hologram-laptop-stickers
+- [HN-ST-003] 화이트보드 아키텍처 하드커버 5mm 그리드 노트 (₩21,000) — https://goods.huny.dev/product/whiteboard-architecture-grid-notebook
+- [HN-ST-004] 안경 & 기술서적 탐독 아크릴 북마크 2P (₩10,500) — https://goods.huny.dev/product/glasses-book-acrylic-bookmark
+- [HN-ST-005] 후니 표정 18종 다이컷 마스킹 테이프 (2롤) (₩11,500) — https://goods.huny.dev/product/expression-18-masking-tape-set
+- [HN-ST-006] 제발 테스트 통과 데일리 체크리스트 메모패드 (₩7,500) — https://goods.huny.dev/product/pray-please-daily-checklist-pad
+- [HN-BG-001] 백팩 메고 출발 16oz 헤비 캔버스 토트백 (₩29,000) — https://goods.huny.dev/product/backpack-go-heavy-canvas-tote
+- [HN-BG-002] 패키지 운반 빅 쇼퍼 투웨이 백 (₩36,000) — https://goods.huny.dev/product/package-carry-big-shopper-bag
+- [HN-BG-003] 새근새근 꿀잠 후니 모찌 쿠션 (₩33,000) — https://goods.huny.dev/product/sleep-zzz-mochi-body-cushion
+- [HN-BG-004] 초승달 다크모드 자카드 니트 블랭킷 (₩49,000) — https://goods.huny.dev/product/moon-dream-darkmode-blanket
+- [HN-BG-005] 지니 & 후니 더블 캔버스 가젯 파우치 (₩23,000) — https://goods.huny.dev/product/jiny-and-huny-double-pouch
+- [HN-CL-001] 오리진 #00 노트북 코딩 렌티큘러 무빙 카드 (₩15,000) — https://goods.huny.dev/product/origin-00-lenticular-moving-card
+- [HN-CL-002] 사이보그 봇 레드 옵틱 LED 아크릴 무드등 (₩44,000) — https://goods.huny.dev/product/cyborg-scan-led-acrylic-moodlight
+- [HN-CL-003] 릴리스 파티 컨페티 아크릴 디오라마 스탠드 (₩24,000) — https://goods.huny.dev/product/release-party-acrylic-diorama-stand
+- [HN-CL-004] 오리진 헤리티지 3면 턴어라운드 아트 포스터 A3 (₩28,000) — https://goods.huny.dev/product/heritage-turnaround-art-poster-a3
+- [HN-CL-005] 우승 트로피 베스트 커미터 아크릴 블록 피규어 (₩31,000) — https://goods.huny.dev/product/best-committer-trophy-figurine
+- [HN-CL-006] 셰프 후니 빌드 레시피 아크릴 마그넷 4P 세트 (₩16,000) — https://goods.huny.dev/product/chef-recipe-acrylic-magnet-4p
