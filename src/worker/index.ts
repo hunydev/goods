@@ -75,13 +75,8 @@ const SECURITY_TXT =
 
 const ROBOTS_TXT = 'User-agent: *\nAllow: /\n\nSitemap: https://goods.huny.dev/sitemap.xml\n';
 
-function isCompressibleContentType(ct: string | null): boolean {
-  if (!ct) return false;
-  return /^(text\/|application\/(json|javascript|xml|manifest\+json)|image\/svg\+xml)/i.test(ct);
-}
-
 function finalizeResponse(
-  request: Request,
+  _request: Request,
   response: Response,
   extra?: Record<string, string>
 ): Response {
@@ -91,28 +86,6 @@ function finalizeResponse(
   if (extra) {
     for (const [k, v] of Object.entries(extra)) headers.set(k, v);
   }
-  headers.set('Vary', 'Accept-Encoding');
-
-  const acceptEncoding = request.headers.get('Accept-Encoding') || '';
-  const alreadyEncoded = headers.has('Content-Encoding');
-  const shouldCompress =
-    request.method !== 'HEAD' &&
-    !alreadyEncoded &&
-    response.body !== null &&
-    /\bgzip\b/i.test(acceptEncoding) &&
-    isCompressibleContentType(headers.get('Content-Type'));
-
-  if (shouldCompress) {
-    headers.set('Content-Encoding', 'gzip');
-    headers.delete('Content-Length');
-    const compressed = response.body!.pipeThrough(new CompressionStream('gzip'));
-    return new Response(compressed, {
-      status: response.status,
-      statusText: response.statusText,
-      headers,
-    });
-  }
-
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
