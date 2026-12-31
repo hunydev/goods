@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Space Grotesk", "Pretendard Variable", system-ui, sans-serif;
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cream: #FAF7F2;
+  --color-cream-deep: #F2ECE2;
+  --color-surface: #FFFFFF;
+  --color-ink: #1A1715;
+  --color-ink-muted: #5C554E;
+  --color-border-warm: #E6DFD5;
+  --color-huny: #F25427;
+  --color-huny-dark: #D94118;
+  --color-huny-gold: #F5B727;
+  --color-huny-teal: #2A9D9F;
+  --color-cyborg: #14171D;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-top: env(safe-area-inset-top, 0px);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF7F2;
+    color: #1A1715;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #FAF7F2;
+    color: #1A1715;
+    overflow-x: clip;
+  }
+}
+
+/* Fluid Typography Helpers */
+.text-hero-fluid {
+  font-size: clamp(2.15rem, 4.8vw, 4.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.text-section-fluid {
+  font-size: clamp(1.5rem, 2.8vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+/* Container Queries for Product Cards */
+.product-card-container {
+  container-type: inline-size;
+  container-name: productcard;
+}
+
+@container productcard (min-width: 260px) {
+  .card-title-responsive {
+    font-size: 1rem;
+  }
+}
+
+@container productcard (max-width: 259px) {
+  .card-title-responsive {
+    font-size: 0.9rem;
+  }
+}
+
+/* Hover separated for pointer/touch devices */
+@media (hover: hover) and (pointer: fine) {
+  .goods-card:hover .goods-mockup-float {
+    transform: translateY(-6px) scale(1.03);
+  }
+  .goods-card:hover .goods-keyring-swing {
+    animation: keyringSwing 1.4s ease-in-out infinite;
+  }
+  .goods-card:hover .holo-sheen::after {
+    opacity: 0.72;
+    transform: translateX(130%) skewX(-22deg);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .hero-section-shell {
+    padding-top: 1.25rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* Safe area padding for fixed drawers / mobile bars */
+.pb-safe {
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Keyframes */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes keyringSwing {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(5deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes badgePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(242, 84, 39, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(242, 84, 39, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+
+.animate-badge-pulse {
+  animation: badgePulse 2.4s ease-in-out infinite;
+}
+
+/* Holographic Sticker Sheen */
+.holo-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.holo-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 110, 199, 0.36) 38%,
+    rgba(72, 239, 255, 0.42) 50%,
+    rgba(255, 235, 95, 0.36) 62%,
+    transparent 80%
+  );
+  transform: translateX(-130%) skewX(-22deg);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Thermal Receipt Serrated Edge */
+.receipt-zigzag-top {
+  background-image: linear-gradient(135deg, #FFFFFF 50%, transparent 50%),
+    linear-gradient(225deg, #FFFFFF 50%, transparent 50%);
+  background-position: 0 0;
+  background-size: 14px 14px;
+  background-repeat: repeat-x;
+}
+
+.receipt-zigzag-bottom {
+  background-image: linear-gradient(315deg, #FAF7F2 50%, transparent 50%),
+    linear-gradient(45deg, #FAF7F2 50%, transparent 50%);
+  background-position: 0 0;
+  background-size: 14px 14px;
+  background-repeat: repeat-x;
+}
+
+/* Subtle dot pattern for studio backdrops */
+.bg-studio-dots {
+  background-image: radial-gradient(rgba(26, 23, 21, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.bg-cyborg-grid {
+  background-image:
+    linear-gradient(to right, rgba(42, 157, 159, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(42, 157, 159, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Hide scrollbar for clean horizontal pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-gentle-float,
+  .animate-badge-pulse {
+    animation: none;
+  }
+}

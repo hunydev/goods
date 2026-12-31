@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://goods.huny.dev/sitemap.xml

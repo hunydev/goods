@@ -1,0 +1,33 @@
+{
+  "name": "GOODS.HUNY.DEV — 후니 굿즈 플래그십 스토어",
+  "short_name": "Huny Goods",
+  "description": "mascot.huny.dev 223종 후니(Huny Bird) 마스코트 에셋으로 큐레이션한 가상 굿즈 플래그십 스토어",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#F25427",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

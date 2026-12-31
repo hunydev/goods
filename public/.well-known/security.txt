@@ -1,0 +1,5 @@
+Contact: mailto:security@huny.dev
+Contact: https://huny.dev
+Preferred-Languages: ko, en
+Canonical: https://goods.huny.dev/.well-known/security.txt
+Expires: 2027-12-31T23:59:59.000Z
